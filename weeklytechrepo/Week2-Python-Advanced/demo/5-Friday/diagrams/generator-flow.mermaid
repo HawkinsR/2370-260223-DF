@@ -1,0 +1,38 @@
+flowchart TB
+    subgraph "Generator Function"
+        DEF["def gen():<br/>  yield 1<br/>  yield 2<br/>  yield 3"]
+    end
+    
+    subgraph "Generator Object"
+        GEN["gen = gen()"]
+        STATE["Internal State:<br/>- Position<br/>- Local vars"]
+    end
+    
+    subgraph "Iteration"
+        NEXT1["next(gen)"]
+        YIELD1["yield 1"]
+        PAUSE1["PAUSED"]
+        NEXT2["next(gen)"]
+        YIELD2["yield 2"]
+        PAUSE2["PAUSED"]
+        NEXT3["next(gen)"]
+        YIELD3["yield 3"]
+        STOP["StopIteration"]
+    end
+    
+    subgraph "Memory Comparison"
+        LIST["List: [1,2,3,...,1M]<br/>ALL in memory"]
+        GENEXP["Generator: (x for x in ...)<br/>ONE at a time"]
+    end
+    
+    DEF --> GEN
+    GEN --> STATE
+    GEN --> NEXT1
+    NEXT1 --> YIELD1
+    YIELD1 --> PAUSE1
+    PAUSE1 --> NEXT2
+    NEXT2 --> YIELD2
+    YIELD2 --> PAUSE2
+    PAUSE2 --> NEXT3
+    NEXT3 --> YIELD3
+    YIELD3 --> STOP

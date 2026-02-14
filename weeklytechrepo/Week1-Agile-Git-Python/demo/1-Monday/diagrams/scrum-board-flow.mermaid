@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph Board["Scrum Board"]
+        direction LR
+        
+        subgraph Backlog["Backlog"]
+            B1["Story 4"]
+            B2["Story 5"]
+        end
+        
+        subgraph ToDo["To Do"]
+            T1["Story 1<br/>3 pts"]
+            T2["Story 2<br/>2 pts"]
+        end
+        
+        subgraph InProgress["In Progress"]
+            IP1["Story 3<br/>5 pts"]
+        end
+        
+        subgraph Review["Review"]
+        end
+        
+        subgraph Done["Done"]
+        end
+    end
+    
+    Backlog --> ToDo
+    ToDo --> InProgress
+    InProgress --> Review
+    Review --> Done
+    
+    style Backlog fill:#e0e0e0
+    style ToDo fill:#fff3cd
+    style InProgress fill:#cce5ff
+    style Review fill:#d4edda
+    style Done fill:#c3e6cb

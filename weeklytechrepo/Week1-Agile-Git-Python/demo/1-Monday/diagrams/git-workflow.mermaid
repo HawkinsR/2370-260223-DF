@@ -1,0 +1,21 @@
+flowchart LR
+    subgraph Local["Local Machine"]
+        WD["Working Directory<br/>(Your Files)"]
+        SA["Staging Area<br/>(git add)"]
+        LR["Local Repository<br/>(git commit)"]
+    end
+    
+    subgraph Remote["Remote Server"]
+        RR["Remote Repository<br/>(GitHub/GitLab)"]
+    end
+    
+    WD -->|"git add"| SA
+    SA -->|"git commit"| LR
+    LR -->|"git push"| RR
+    RR -->|"git pull"| LR
+    LR -->|"git checkout"| WD
+    
+    style WD fill:#fff3cd
+    style SA fill:#cce5ff
+    style LR fill:#d4edda
+    style RR fill:#f8d7da

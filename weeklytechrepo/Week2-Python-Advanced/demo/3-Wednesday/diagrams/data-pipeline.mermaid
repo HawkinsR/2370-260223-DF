@@ -1,0 +1,47 @@
+flowchart LR
+    subgraph "Data Pipeline"
+        LOAD["1. Load<br/>pd.read_csv()"]
+        CLEAN["2. Clean<br/>Handle missing,<br/>fix types"]
+        TRANSFORM["3. Transform<br/>Add columns,<br/>filter rows"]
+        ANALYZE["4. Analyze<br/>groupby(),<br/>agg()"]
+        VISUALIZE["5. Visualize<br/>matplotlib<br/>charts"]
+    end
+    
+    subgraph "Data Sources"
+        CSV["CSV File"]
+        EXCEL["Excel"]
+        DB["Database"]
+        API["API/JSON"]
+    end
+    
+    subgraph "DataFrame Structure"
+        DF["DataFrame"]
+        COLS["Columns = Features"]
+        ROWS["Rows = Records"]
+        INDEX["Index = Row Labels"]
+    end
+    
+    subgraph "Output"
+        CHART["Charts"]
+        REPORT["Reports"]
+        EXPORT["Exported Data"]
+    end
+    
+    CSV --> LOAD
+    EXCEL --> LOAD
+    DB --> LOAD
+    API --> LOAD
+    
+    LOAD --> CLEAN
+    CLEAN --> TRANSFORM
+    TRANSFORM --> ANALYZE
+    ANALYZE --> VISUALIZE
+    
+    LOAD --> DF
+    DF --> COLS
+    DF --> ROWS
+    DF --> INDEX
+    
+    VISUALIZE --> CHART
+    ANALYZE --> REPORT
+    ANALYZE --> EXPORT

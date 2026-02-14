@@ -1,0 +1,23 @@
+graph TB
+    subgraph "PostgreSQL Server"
+        DB[("Database<br/>training_db")]
+        subgraph "Schema: public"
+            T1[employees]
+            T2[products]
+            T3[orders]
+        end
+    end
+    
+    subgraph "SQL Clients"
+        C1[psql<br/>Command Line]
+        C2[pgAdmin<br/>GUI Tool]
+        C3[Application<br/>Python/Java]
+    end
+    
+    C1 -->|SQL Commands| DB
+    C2 -->|SQL Commands| DB
+    C3 -->|SQL Commands| DB
+    
+    DB --> T1
+    DB --> T2
+    DB --> T3

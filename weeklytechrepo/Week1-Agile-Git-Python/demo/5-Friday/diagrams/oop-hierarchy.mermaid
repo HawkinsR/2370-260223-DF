@@ -1,0 +1,34 @@
+classDiagram
+    class Animal {
+        +name: str
+        +__init__(name)
+        +speak()
+        +describe()
+    }
+    
+    class Dog {
+        +__init__(name)
+        +speak()
+        +fetch()
+    }
+    
+    class Cat {
+        +__init__(name)
+        +speak()
+        +scratch()
+    }
+    
+    class Poodle {
+        +__init__(name)
+        +groom()
+    }
+    
+    class Bulldog {
+        +__init__(name)
+        +guard()
+    }
+    
+    Animal <|-- Dog
+    Animal <|-- Cat
+    Dog <|-- Poodle
+    Dog <|-- Bulldog

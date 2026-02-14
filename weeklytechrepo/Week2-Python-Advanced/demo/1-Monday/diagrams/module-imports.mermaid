@@ -1,0 +1,36 @@
+flowchart TB
+    subgraph "Import Statement"
+        IMPORT["from demo_project.utils import format_name"]
+    end
+    
+    subgraph "Python Module Search Path (sys.path)"
+        CWD["Current Directory"]
+        PYTHONPATH["PYTHONPATH"]
+        SITEPACKAGES["site-packages"]
+        STDLIB["Standard Library"]
+    end
+    
+    subgraph "Package: demo_project/"
+        INIT1["__init__.py"]
+        
+        subgraph "Subpackage: utils/"
+            INIT2["__init__.py<br/>exports: format_name, truncate..."]
+            HELPERS["helpers.py<br/>def format_name()"]
+            VALIDATORS["validators.py<br/>def is_valid_email()"]
+        end
+        
+        subgraph "Subpackage: services/"
+            INIT3["__init__.py"]
+            USERSERVICE["user_service.py<br/>imports from utils"]
+        end
+        
+        MAIN["main.py"]
+    end
+    
+    IMPORT --> CWD
+    CWD -->|"Found!"| INIT1
+    INIT1 --> INIT2
+    INIT2 -->|"exports"| HELPERS
+    
+    USERSERVICE -->|"imports"| INIT2
+    MAIN -->|"imports"| USERSERVICE

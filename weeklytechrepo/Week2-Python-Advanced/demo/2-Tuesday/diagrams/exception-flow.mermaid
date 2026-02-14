@@ -1,0 +1,52 @@
+flowchart TB
+    subgraph "try Block"
+        TRY["risky_operation()"]
+    end
+    
+    subgraph "Exception Raised?"
+        RAISED{Exception<br/>Raised?}
+    end
+    
+    subgraph "Exception Handling"
+        MATCH{Matches<br/>except?}
+        EXCEPT["except handler runs"]
+        PROPAGATE["Exception propagates up"]
+    end
+    
+    subgraph "Success Path"
+        ELSE["else block runs<br/>(only if no exception)"]
+    end
+    
+    subgraph "Cleanup"
+        FINALLY["finally block runs<br/>(ALWAYS)"]
+    end
+    
+    subgraph "Exception Hierarchy"
+        BASE["BaseException"]
+        SYS["SystemExit"]
+        KEY["KeyboardInterrupt"]
+        EXC["Exception"]
+        VALUE["ValueError"]
+        TYPE["TypeError"]
+        KEY2["KeyError"]
+        IO["IOError"]
+        FILE["FileNotFoundError"]
+    end
+    
+    TRY --> RAISED
+    RAISED -->|"Yes"| MATCH
+    RAISED -->|"No"| ELSE
+    MATCH -->|"Yes"| EXCEPT
+    MATCH -->|"No"| PROPAGATE
+    EXCEPT --> FINALLY
+    ELSE --> FINALLY
+    PROPAGATE -.-> FINALLY
+    
+    BASE --> SYS
+    BASE --> KEY
+    BASE --> EXC
+    EXC --> VALUE
+    EXC --> TYPE
+    EXC --> KEY2
+    EXC --> IO
+    IO --> FILE

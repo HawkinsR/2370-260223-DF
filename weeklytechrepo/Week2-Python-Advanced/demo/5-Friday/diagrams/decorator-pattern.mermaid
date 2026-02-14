@@ -1,0 +1,38 @@
+flowchart TB
+    subgraph "Original Function"
+        ORIG["def greet(name):<br/>  return f'Hello, {name}'"]
+    end
+    
+    subgraph "Decorator"
+        DEC["def my_decorator(func):<br/>  def wrapper(*args):<br/>    # BEFORE<br/>    result = func(*args)<br/>    # AFTER<br/>    return result<br/>  return wrapper"]
+    end
+    
+    subgraph "Decorated Function"
+        DECORATED["@my_decorator<br/>def greet(name):<br/>  return f'Hello, {name}'"]
+    end
+    
+    subgraph "What Really Happens"
+        CALL["greet('Alice')"]
+        WRAPPER["wrapper('Alice')"]
+        BEFORE["BEFORE logic"]
+        ACTUAL["Original greet('Alice')"]
+        AFTER["AFTER logic"]
+        RETURN["Return result"]
+    end
+    
+    subgraph "Common Decorator Uses"
+        LOG["@logger - Log calls"]
+        TIME["@timer - Measure time"]
+        CACHE["@lru_cache - Cache results"]
+        AUTH["@login_required - Auth"]
+    end
+    
+    ORIG --> DEC
+    DEC -->|"wraps"| DECORATED
+    
+    DECORATED --> CALL
+    CALL --> WRAPPER
+    WRAPPER --> BEFORE
+    BEFORE --> ACTUAL
+    ACTUAL --> AFTER
+    AFTER --> RETURN

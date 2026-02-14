@@ -1,0 +1,17 @@
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Gemini / AI agent workspace
+.gemini/
+
+# Content agents (managed separately)
+Content/

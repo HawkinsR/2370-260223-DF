@@ -1,0 +1,33 @@
+flowchart TB
+    SQL["SQL<br/>Structured Query Language"]
+    
+    SQL --> DDL["DDL<br/>Data Definition Language"]
+    SQL --> DML["DML<br/>Data Manipulation Language"]
+    SQL --> DQL["DQL<br/>Data Query Language"]
+    SQL --> DCL["DCL<br/>Data Control Language"]
+    SQL --> TCL["TCL<br/>Transaction Control Language"]
+    
+    DDL --> CREATE["CREATE"]
+    DDL --> ALTER["ALTER"]
+    DDL --> DROP["DROP"]
+    DDL --> TRUNCATE["TRUNCATE"]
+    
+    DML --> INSERT["INSERT"]
+    DML --> UPDATE["UPDATE"]
+    DML --> DELETE["DELETE"]
+    
+    DQL --> SELECT["SELECT"]
+    
+    DCL --> GRANT["GRANT"]
+    DCL --> REVOKE["REVOKE"]
+    
+    TCL --> BEGIN["BEGIN"]
+    TCL --> COMMIT["COMMIT"]
+    TCL --> ROLLBACK["ROLLBACK"]
+    TCL --> SAVEPOINT["SAVEPOINT"]
+    
+    style DDL fill:#e1f5fe
+    style DML fill:#fff3e0
+    style DQL fill:#e8f5e9
+    style DCL fill:#fce4ec
+    style TCL fill:#f3e5f5

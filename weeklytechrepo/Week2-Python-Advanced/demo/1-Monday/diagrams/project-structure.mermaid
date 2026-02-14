@@ -1,0 +1,40 @@
+graph TB
+    subgraph "Project Root: my_python_project/"
+        README["README.md"]
+        GITIGNORE[".gitignore"]
+        REQS["requirements.txt"]
+        
+        subgraph "venv/ (Virtual Environment)"
+            VENV_LIB["lib/site-packages/"]
+            VENV_BIN["Scripts/ or bin/"]
+            VENV_PIP["pip, python"]
+        end
+        
+        subgraph "src/ (Source Code)"
+            PKG["my_package/"]
+            INIT["__init__.py"]
+            MAIN["main.py"]
+        end
+        
+        subgraph "tests/ (Test Files)"
+            TEST["test_main.py"]
+        end
+        
+        subgraph "docs/ (Documentation)"
+            DOCS["API docs, guides"]
+        end
+    end
+    
+    subgraph "External (PyPI)"
+        PYPI["Python Package Index"]
+    end
+    
+    subgraph "System Python"
+        SYS["System site-packages"]
+    end
+    
+    REQS -->|"pip install -r"| VENV_LIB
+    PYPI -->|"downloads"| VENV_LIB
+    VENV_LIB -.->|"isolated from"| SYS
+    PKG --> INIT
+    PKG --> MAIN
