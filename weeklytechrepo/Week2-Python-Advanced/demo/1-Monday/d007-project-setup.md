@@ -125,6 +125,21 @@ touch src/my_package/__init__.py
 touch src/my_package/main.py
 ```
 
+Open `src/my_package/__init__.py`:
+
+```python
+"""
+This __init__.py file marks the 'my_package' directory as a Python package.
+It is executed automatically when the package is imported.
+"""
+
+# Let's import the greet function so it's directly available from the package
+from .main import greet
+
+# Explicitly declare what is available to import
+__all__ = ['greet']
+```
+
 Open `src/my_package/main.py`:
 
 ```python

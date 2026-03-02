@@ -55,7 +55,7 @@ You're building a **Python Quiz Game** that tests knowledge of programming conce
 
 ### Getting Started
 
-1. **Driver 1** creates a new Git repository: `python-quiz-game`
+1. **Driver 1** creates a new Git repository: `<DevAInitial><DevBInitial>-python-quiz-game`
 2. Clone/share the repo with your partner
 3. Open `starter_code/quiz_game.py`
 4. Decide who starts as Driver

@@ -97,7 +97,20 @@ print(Dog.species)     # Canis familiaris
 
 **Talking Point:** "Notice `self` - it's how the object refers to itself. Every method gets it automatically."
 
-### Step 2: String Representation
+### Step 2: Magic Methods (String Representation)
+
+**Talking Point:** "Methods surrounded by double underscores like `__init__` are called 'dunder' or 'magic' methods. They allow our custom objects to hook into built-in Python behavior."
+
+**Common Magic Methods:**
+
+- **Initialization:** `__init__` (Creating objects)
+- **String Representation:** `__str__` (for users), `__repr__` (for developers)
+- **Math Operators:** `__add__` (+), `__sub__` (-)
+- **Comparison:** `__eq__` (==), `__lt__` (<)
+- **Collections:** `__len__` (length), `__getitem__` (indexing)
+- **Iteration:** `__iter__` (for loops)
+
+"Let's look at `__str__` and `__repr__`, which control how our object is converted to a string."
 
 ```python
 class Dog:

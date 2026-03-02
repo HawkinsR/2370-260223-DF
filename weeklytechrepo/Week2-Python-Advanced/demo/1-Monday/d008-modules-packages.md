@@ -42,6 +42,7 @@ touch demo_project/__init__.py
 touch demo_project/utils/__init__.py
 touch demo_project/utils/helpers.py
 touch demo_project/utils/validators.py
+touch demo_project/utils/logger.py
 touch demo_project/services/__init__.py
 touch demo_project/services/user_service.py
 touch demo_project/main.py
@@ -92,7 +93,35 @@ def is_valid_age(age):
     return isinstance(age, int) and 0 <= age <= 150
 ```
 
-### Step 4: Set Up Package Exports
+### Step 4: Create the Logger Module
+
+Open `demo_project/utils/logger.py`:
+
+```python
+"""Logging configuration framework."""
+
+import logging
+
+
+def setup_logger(name):
+    """Configure and return a custom logger."""
+    logger = logging.getLogger(name)
+    
+    if not logger.handlers:
+        logger.setLevel(logging.INFO)
+        
+        handler = logging.StreamHandler()
+        formatter = logging.Formatter(
+            '%(asctime)s | %(name)s | %(levelname)s | %(message)s',
+            datefmt='%H:%M:%S'
+        )
+        handler.setFormatter(formatter)
+        logger.addHandler(handler)
+        
+    return logger
+```
+
+### Step 5: Set Up Package Exports
 
 Open `demo_project/utils/__init__.py`:
 
@@ -101,6 +130,7 @@ Open `demo_project/utils/__init__.py`:
 
 from .helpers import format_name, truncate, DEFAULT_ENCODING
 from .validators import is_valid_email, is_valid_age
+from .logger import setup_logger
 
 __all__ = [
     'format_name',
@@ -108,12 +138,16 @@ __all__ = [
     'DEFAULT_ENCODING',
     'is_valid_email',
     'is_valid_age',
+    'setup_logger',
 ]
 ```
 
-**Discussion:** Explain how **init**.py controls what's exported when someone imports the package.
+**Discussion:**
 
-### Step 5: Create the User Service
+- **`__init__.py`**: Explain that this file marks a directory as a Python package. Without it, older Python versions wouldn't recognize the folder as a package, and even in modern Python, it serves as the entry point when the package is imported. By importing specific functions inside `__init__.py`, we allow users to import them directly from `demo_project.utils` rather than needing to know they live in `helpers.py`, `validators.py`, or `logger.py`.
+- **`__all__`**: Explain that this list strictly defines the package's public API. It determines what gets exported if someone were to run `from demo_project.utils import *`. By listing only specific functions, we hide internal utilities that are meant for package-internal use only.
+
+### Step 6: Create the User Service
 
 Open `demo_project/services/user_service.py`:
 
@@ -121,8 +155,11 @@ Open `demo_project/services/user_service.py`:
 """User service for managing user operations."""
 
 # Different import styles demonstrated
-from demo_project.utils import format_name, is_valid_email
+from demo_project.utils import format_name, is_valid_email, setup_logger
 from demo_project.utils.validators import is_valid_age
+
+# Initialize logger for this module
+logger = setup_logger(__name__)
 
 
 class User:
@@ -151,14 +188,17 @@ class User:
 
 def create_user(first_name, last_name, email, age):
     """Factory function to create and validate a user."""
+    logger.info(f"Attempting to create user: {email}")
     user = User(first_name, last_name, email, age)
     errors = user.validate()
     if errors:
+        logger.error(f"Validation failed for {email}: {errors}")
         raise ValueError(f"User validation failed: {errors}")
+    logger.info(f"Successfully created user: {user.full_name}")
     return user
 ```
 
-### Step 6: Create the Main Entry Point
+### Step 7: Create the Main Entry Point
 
 Open `demo_project/main.py`:
 
@@ -174,7 +214,10 @@ from demo_project import utils
 
 def main():
     """Demonstrate module usage."""
-    print("--- Creating valid user ---")
+    logger = utils.setup_logger(__name__)
+    logger.info("Starting demo application")
+    
+    print("\n--- Creating valid user ---")
     try:
         user = create_user("john", "doe", "john@example.com", 30)
         print(f"Created: {user.full_name}")
@@ -191,13 +234,15 @@ def main():
     print("\n--- Using utils directly ---")
     print(f"Truncated: {utils.truncate('This is a very long string that needs truncating', 20)}")
     print(f"Default encoding: {utils.DEFAULT_ENCODING}")
+    
+    logger.info("Demo application finished successfully")
 
 
 if __name__ == "__main__":
     main()
 ```
 
-### Step 7: Run and Demonstrate
+### Step 8: Run and Demonstrate
 
 ```bash
 cd demo_project
@@ -207,19 +252,26 @@ python -m demo_project.main
 **Expected Output:**
 
 ```
+14:30:15 | __main__ | INFO | Starting demo application
+
 --- Creating valid user ---
+14:30:15 | demo_project.services.user_service | INFO | Attempting to create user: john@example.com
+14:30:15 | demo_project.services.user_service | INFO | Successfully created user: John Doe
 Created: John Doe
 Email: john@example.com
 
 --- Creating invalid user ---
+14:30:15 | demo_project.services.user_service | INFO | Attempting to create user: invalid-email
+14:30:15 | demo_project.services.user_service | ERROR | Validation failed for invalid-email: ['Invalid email format', 'Invalid age']
 Error: User validation failed: ['Invalid email format', 'Invalid age']
 
 --- Using utils directly ---
 Truncated: This is a very l...
 Default encoding: utf-8
+14:30:15 | __main__ | INFO | Demo application finished successfully
 ```
 
-### Step 8: Demonstrate Import Variations
+### Step 9: Demonstrate Import Variations
 
 Open Python REPL:
 
