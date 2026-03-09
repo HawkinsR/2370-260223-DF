@@ -194,7 +194,7 @@ has_even = any(x % 2 == 0 for x in [1, 3, 4, 7])
 print(f"Has even number: {has_even}")
 ```
 
-Now create the decorator demo:
+### Now create the decorator demo:
 
 Create `code/decorator_demo.py`:
 

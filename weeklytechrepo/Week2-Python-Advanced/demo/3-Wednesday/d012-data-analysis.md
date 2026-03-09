@@ -56,6 +56,7 @@ data = [
     ["2024-01-05", "Widget B", "Electronics", "9", "49.99", "West"],
     ["2024-01-05", "Gadget Y", "Accessories", "18", "19.99", "North"],
     ["2024-01-06", "Widget A", "Electronics", "14", "29.99", "East"],
+    
     ["2024-01-06", "Gadget X", "Accessories", "22", "14.99", "South"],
     ["2024-01-07", "Widget B", "Electronics", "7", "49.99", "North"],
     ["2024-01-07", "Gadget Y", "Accessories", "16", "19.99", "West"],
