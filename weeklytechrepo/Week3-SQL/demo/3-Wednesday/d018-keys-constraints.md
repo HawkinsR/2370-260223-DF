@@ -26,8 +26,8 @@ Draw on whiteboard:
         │                             │                             │
         ▼                             ▼                             ▼
    ┌─────────────┐            ┌─────────────┐            ┌─────────────┐
-   │   Entity    │            │  Referential │            │   Domain    │
-   │  Integrity  │            │  Integrity   │            │  Integrity  │
+   │   Entity    │            │ Referential │            │   Domain    │
+   │  Integrity  │            │ Integrity   │            │  Integrity  │
    └─────────────┘            └─────────────┘            └─────────────┘
         │                             │                             │
    PRIMARY KEY                   FOREIGN KEY                   CHECK

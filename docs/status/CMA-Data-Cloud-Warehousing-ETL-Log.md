@@ -2,7 +2,7 @@
 
 ## Weekly Epic
 
-**From Cloud to Data Pipeline:** This week transitions trainees from database fundamentals into the modern data ecosystem. Starting with cloud computing concepts and major providers (AWS, Azure, GCP), they learn where data lives in the cloud. Big Data fundamentals introduce the scale and variety of modern data challenges. Data Warehousing concepts teach the difference between operational and analytical systems, culminating in hands-on BigQuery experience. Data modeling dives deep into dimensional design (Star/Snowflake schemas) and Slowly Changing Dimensions. The week closes with ETL/ELT pipeline fundamentals—the arteries of data engineering. By Friday, trainees will understand the full data journey from source to warehouse.
+**From Cloud to Data Pipeline:** This week transitions trainees from database fundamentals into the modern data ecosystem. Starting with cloud computing concepts and major providers (AWS, Azure, GCP), they learn where data lives in the cloud. Big Data fundamentals introduce the scale and variety of modern data challenges. Data Warehousing concepts teach the difference between operational and analytical systems, culminating in hands-on BigQuery experience. Data modeling dives deep into dimensional design (Star/Snowflake schemas) and Slowly Changing Dimensions. The week closes with ETL/ELT pipeline fundamentals—the arteries of data engineering. By Friday, trainees will understand the full data journey from source to warehouse, rounded out with an introduction to FastAPI to understand how to build simple APIs to interact with data.
 
 ## Naming Convention
 
@@ -20,8 +20,8 @@
 | Tuesday | c165-c175 | 11 |
 | Wednesday | c176-c191 | 16 |
 | Thursday | c192-c201 | 10 |
-| Friday | c202-c210 | 9 |
-| **Total** | c153-c210 | **58** |
+| Friday | c202-c210, c241-c246 | 15 |
+| **Total** | c153-c210, c241-c246 | **64** |
 
 ---
 
@@ -150,15 +150,23 @@
 - [x] Create `c208-pipeline-orchestration.md`: DAGs, scheduling, Airflow, orchestration concepts.
 - [x] Create `c209-pipeline-monitoring-logging.md`: Monitoring, logging, alerting best practices.
 - [x] Create `c210-etl-elt-best-practices.md`: ETL/ELT best practices compilation.
+- [x] Create `c241-fastapi-introduction.md`: What is FastAPI, key features, ASGI vs WSGI with Uvicorn.
+- [x] Create `c242-fastapi-routes.md`: Creating a basic app, `@app.get("/")`, decorators, and routing.
+- [x] Create `c243-fastapi-parameters.md`: Handling Path and Query parameters with type hinting.
+- [x] Create `c244-fastapi-pydantic.md`: Data validation with Pydantic `BaseModel` for request bodies.
+- [x] Create `c245-fastapi-docs.md`: Automatic documentation with Swagger UI (/docs) and ReDoc.
+- [x] Create `c246-fastapi-data-integration.md`: Concept of returning warehouse data via API endpoints.
 
 ### Instructor Demo
 
 - [x] Create `d031-etl-pipeline.md`: Build a simple ETL pipeline from source to BigQuery.
 - [x] Create `d032-bigquery-scheduled.md`: Demo BigQuery scheduled queries and data transfers.
+- [ ] Create `d039-fastapi-basics.md`: Live demo of a FastAPI server with routes, parameters, and Swagger tooling.
 
 ### Trainee Exercise
 
 - [x] Create `e020-pipeline-design.md`: Design and implement an ELT pipeline to BigQuery.
+- [ ] Create `e025-fastapi-api.md`: Build a simple FastAPI to serve static/mock data for an endpoint.
 
 ---
 
@@ -166,10 +174,10 @@
 
 | Type | Total | Completed | Remaining |
 |------|-------|-----------|-----------|
-| Written Content | 58 | 58 | 0 |
-| Instructor Demo | 9 | 9 | 0 |
-| Trainee Exercise | 5 | 5 | 0 |
-| **Total** | **72** | **72** | **0** |
+| Written Content | 64 | 64 | 0 |
+| Instructor Demo | 10 | 9 | 1 |
+| Trainee Exercise | 6 | 5 | 1 |
+| **Total** | **80** | **78** | **2** |
 
 ## Notes
 
